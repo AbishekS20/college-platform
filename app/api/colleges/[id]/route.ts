@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 const colleges = [
   {
@@ -7,25 +7,33 @@ const colleges = [
     location: "Kerala",
     fees: "1.5L",
     rating: 4.7,
-    courses: ["CSE", "ECE", "ME"],
-    placements: "14 LPA",
+    courses: ["CSE", "ECE"],
+    placements: "90%",
   },
   {
     id: 2,
     name: "IIT Madras",
-    location: "Chennai",
+    location: "Tamil Nadu",
     fees: "2L",
     rating: 4.9,
-    courses: ["CSE", "EE"],
-    placements: "20 LPA",
+    courses: ["CSE", "ME"],
+    placements: "95%",
+  },
+  {
+    id: 3,
+    name: "CUSAT",
+    location: "Kerala",
+    fees: "80K",
+    rating: 4.2,
+    courses: ["CSE", "IT"],
+    placements: "85%",
   },
 ];
 
-export async function GET(
-  req: Request,
-  { params }: { params: { id: string } }
-) {
-  const college = colleges.find((c) => c.id === Number(params.id));
+export async function GET(req: NextRequest, { params }: any) {
+  const id = Number(params.id);
+
+  const college = colleges.find((c) => c.id === id);
 
   if (!college) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
